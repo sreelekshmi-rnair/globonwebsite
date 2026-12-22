@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import MobileMenu from "../MobileMenu"
 import ServicesMegaMenu from "./ServicesMegaMenu"
+import SocialLinks from "@/components/common/SocialLinks"
 
 function ServicesDropdownItem({ isActive }) {
 	const [isOpen, setIsOpen] = useState(false)
@@ -23,6 +24,13 @@ function ServicesDropdownItem({ isActive }) {
 	}
 
 	const handleToggle = (e) => {
+		// With a mouse the menu already opens on hover, so a click goes to the Services page.
+		// On touch screens (no hover) the first tap opens the menu instead.
+		const canHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches
+		if (canHover) {
+			setIsOpen(false)
+			return
+		}
 		e.preventDefault()
 		setIsOpen((prev) => !prev)
 	}
@@ -138,6 +146,7 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu }) {
 								Free Consultation
 							</Link>
 						</div>
+						<SocialLinks color="#1c446a" hoverColor="#f59e0b" borderColor="rgba(28, 68, 106, 0.25)" style={{ justifyContent: 'center' }} />
 					</div>
 				</div>
 			</div>

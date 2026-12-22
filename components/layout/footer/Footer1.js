@@ -1,6 +1,7 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
+import SocialLinks from '@/components/common/SocialLinks'
 
 export default function Footer1() {
 	return (
@@ -37,6 +38,7 @@ export default function Footer1() {
 							}}>
 								Globon Business Solutions offers trusted financial services, loans, insurance schemes, real estate consulting, company registrations, and modern digital/IT licensing solutions.
 							</p>
+							<SocialLinks style={{ marginTop: '24px' }} />
 						</div>
 
 						{/* Column 2: Quick Links */}

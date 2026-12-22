@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getCurrentAdmin } from '@/lib/auth';
+import { sendFormNotification } from '@/lib/email';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,20 +18,41 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Name and Phone Number are required' }, { status: 400 });
     }
 
-    const contact = await prisma.contactMessage.create({
-      data: {
-        name,
-        phoneNumber,
-        email,
-        subject,
-        messageSnippet,
-      },
+    let contact = null;
+    try {
+      contact = await prisma.contactMessage.create({
+        data: {
+          name,
+          phoneNumber,
+          email,
+          subject,
+          messageSnippet,
+        },
+      });
+    } catch (dbError) {
+      console.error('Contact save to database failed:', dbError.message);
+    }
+
+    const { emailSent } = await sendFormNotification({
+      formName: 'Contact Page',
+      replyTo: email || undefined,
+      fields: [
+        ['Name', name],
+        ['Phone', phoneNumber],
+        ['Email', email],
+        ['Subject', subject],
+        ['Message', messageSnippet],
+      ],
     });
+
+    if (!contact && !emailSent) {
+      return NextResponse.json({ error: 'Failed to send message. Please try again.' }, { status: 500 });
+    }
 
     return NextResponse.json({
       success: true,
       message: 'Your message has been sent successfully! Our team will contact you shortly.',
-      contactId: contact.id,
+      contactId: contact?.id ?? null,
     }, { status: 201 });
   } catch (error) {
     console.error('Contact submission error:', error);
