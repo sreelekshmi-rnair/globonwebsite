@@ -8,7 +8,6 @@ import Section7b from "./section7b"
 import Section7c from "./section7c"
 import Section8 from "./section8"
 import Section9 from "./section9"
-import Section10 from "./section10"
 import Section11 from "./section11"
 import Section12 from "./section12"
 
@@ -46,7 +45,6 @@ export default function Home1() {
 			<Section9 />
 
 			{/* 10. News & Insights / Blog (Commented out) */}
-			{/* <Section10 /> */}
 
 			{/* 11. Partner Banks & Financial Network (Removed) */}
 			{/* <Section11 /> */}
